@@ -1,0 +1,11 @@
+/build/
+/local/
+*.shortcut
+!/CleanShare.shortcut
+*.docx
+__pycache__/
+*.pyc
+.venv/
+.env*
+.DS_Store
+Thumbs.db
