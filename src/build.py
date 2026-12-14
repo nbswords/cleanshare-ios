@@ -164,7 +164,7 @@ def build():
         def fb_error():
             unresolved = match(destination, '(?:' + shorts[0][0] + r')(?:\?[^\s#]*)?' + fragment)
             branch(unresolved,
-                   lambda: action('showresult', Text='FB01：Facebook 未展開短網址。請用 Safari 開啟貼文，複製網址後再執行捷徑。剪貼簿未變更。'),
+                   lambda: action('showresult', Text='FB01：Facebook 未展開短網址。請用瀏覽器開啟原始貼文，複製網址後再啟動 CleanShare。剪貼簿未變更。'),
                    lambda: action('showresult', Text='FB02：無法辨識 Facebook 轉址後的貼文。剪貼簿未變更。'))
 
         branch(short, fb_error, lambda: action('showresult', Text=(

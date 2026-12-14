@@ -2,7 +2,11 @@
 
 **English** · [繁體中文](./README.zh-TW.md)
 
-CleanShare is an iOS shortcut that removes tracking parameters from Facebook, Instagram, and Threads links. It reads your clipboard when you run it and doesn’t appear in the Share Sheet.
+I built CleanShare so you can share a post without accidentally revealing a social media account you’d prefer to keep private.
+
+Some Facebook, Instagram, and Threads links can give the recipient clues about which account shared a post. CleanShare reduces that risk by expanding supported short links and removing known tracking parameters while keeping the information needed to open the post.
+
+CleanShare only reads your clipboard when you run it. It doesn’t appear in the Share Sheet.
 
 **v1.0.0 passed on-device iOS testing** with links from all three platforms. CleanShare copied and displayed each cleaned URL, and each link opened the original content.
 
@@ -22,7 +26,7 @@ flowchart TD
     D -->|Yes| E["CleanShare removes tracking parameters,<br/>copies the result and displays it"]
     E --> F["Paste the link into your message"]
     D -->|No| G["The clipboard stays unchanged"]
-    G --> H["Open the original post in Safari,<br/>copy its URL and try again"]
+    G --> H["Open the original post in your browser,<br/>copy its URL and run CleanShare again"]
     classDef success fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef retry fill:#fef3c7,stroke:#b45309,color:#78350f
     class F success
@@ -39,7 +43,9 @@ flowchart TD
 
 Copy one URL at a time. An image file may lack a link to the original post.
 
-CleanShare processes direct links on your device. For supported short links, it uses the iOS **Expand URL** action to contact the platform. Removing tracking parameters doesn’t guarantee anonymity or change who can view the post.
+CleanShare processes direct links on your device. For supported short links, it uses the iOS **Expand URL** action to contact the platform.
+
+**Cleaning a link can’t guarantee anonymity.** If you share your own profile or a post you wrote, the page itself can still identify your account. CleanShare doesn’t change who can view the content.
 
 ## Build and verify
 
