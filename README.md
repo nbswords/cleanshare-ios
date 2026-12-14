@@ -1,34 +1,36 @@
 # CleanShare for iOS
 
-用一個 iOS 捷徑清理 Facebook、Instagram 和 Threads 的分享網址。捷徑只讀取執行當下的剪貼簿，不會出現在分享選單。
+**English** · [繁體中文](./README.zh-TW.md)
 
-## 安裝與使用
+CleanShare is an iOS shortcut that removes tracking parameters from Facebook, Instagram, and Threads links. It reads your clipboard when you run it and doesn’t appear in the Share Sheet.
 
-1. 下載 [CleanShare.shortcut](./CleanShare.shortcut)，在 iPhone 的「檔案」App 開啟並加入捷徑。若已有舊版，選擇取代。
-2. 在社群 App 複製一個貼文網址，執行 **CleanShare**。
-3. 成功時，捷徑會將清理後的網址寫回剪貼簿並顯示結果。若無法辨識網址，原剪貼簿內容會保留。
+## Install and use
 
-| 平台 | 支援的連結範例 | 保留的資訊 |
+1. Download [CleanShare.shortcut](./CleanShare.shortcut). Open it in the Files app on your iPhone and tap **Add Shortcut**. If you already have an older version, choose **Replace**.
+2. Copy one post URL from a social app and run **CleanShare**.
+3. CleanShare copies the cleaned URL to your clipboard and displays it. If it can’t recognize the link, your clipboard stays unchanged.
+
+| Platform | Supported links | What CleanShare keeps |
 | --- | --- | --- |
-| Facebook | 貼文、社團貼文、照片、Reels、影片 | 貼文與作者 ID、照片 ID、相簿參數 |
-| Instagram | 貼文、輪播照片、Reels、個人頁 | 貼文代碼、輪播位置、帳號路徑 |
-| Threads | threads.com 和 threads.net 貼文 | 作者和貼文代碼 |
+| Facebook | Posts, group posts, photos, Reels, videos | Post and author IDs, photo IDs, album parameters |
+| Instagram | Posts, carousels, Reels, profiles | Post code, selected slide, account path |
+| Threads | Posts on threads.com and threads.net | Author handle and post code |
 
-請複製網址。圖片檔本身不一定包含原始貼文連結。目前一次只處理一個網址。
+Copy one URL at a time. An image file may lack a link to the original post.
 
-一般網址在裝置上處理。支援的短網址會透過 iOS「展開 URL」連線至平台。移除分享參數無法保證匿名，也不會改變貼文的存取權限。
+CleanShare processes direct links on your device. For supported short links, it uses the iOS **Expand URL** action to contact the platform. Removing tracking parameters doesn’t guarantee anonymity or change who can view the post.
 
-## 建置與驗證
+## Build and verify
 
-在 Windows 上安裝 Python 和 [uv](https://docs.astral.sh/uv/)，從專案根目錄執行以下指令。
+On Windows, install Python and [uv](https://docs.astral.sh/uv/), then run these commands from the repository root.
 
 ```powershell
 python src/build.py
 uv run --no-project --with lzfse==0.4.2.post1 python tests/check.py
 ```
 
-建置只會產生 `build/CleanShare.unsigned.shortcut`。測試會解開根目錄的已簽署檔，比對動作內容，再使用 Windows ICU 模擬剪貼簿流程。
+The build writes only `build/CleanShare.unsigned.shortcut`. The test script unpacks the signed shortcut in the repository root, compares its actions with the build, and uses Windows ICU to simulate the clipboard workflow.
 
-修改流程後，需另行簽署新版。將簽署結果放在 `build/CleanShare.candidate.shortcut`，以相同測試指令加上 `--candidate` 驗證，通過後再取代根目錄的安裝檔。
+After changing the workflow, sign the new build separately. Save it as `build/CleanShare.candidate.shortcut` and append `--candidate` to the test command above. Replace the signed shortcut in the repository root only after the tests pass.
 
-更多資訊請看[測試紀錄與限制](docs/verification.md)。原始捷徑、規格書與含實際網址的紀錄只保留在本機 `local/`。
+See the [verification notes and limitations](docs/verification.md) (Traditional Chinese). The original shortcuts, specification, and records containing real share links stay in the local `local/` directory and are excluded from Git.
