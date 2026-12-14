@@ -4,6 +4,8 @@
 
 CleanShare is an iOS shortcut that removes tracking parameters from Facebook, Instagram, and Threads links. It reads your clipboard when you run it and doesn’t appear in the Share Sheet.
 
+**v1.0.0 passed on-device iOS testing** with links from all three platforms. CleanShare copied and displayed each cleaned URL, and each link opened the original content.
+
 ## Install and use
 
 1. Download [CleanShare.shortcut](./CleanShare.shortcut). Open it in the Files app on your iPhone and tap **Add Shortcut**. If you already have an older version, choose **Replace**.

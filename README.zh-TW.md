@@ -4,6 +4,8 @@
 
 用一個 iOS 捷徑清理 Facebook、Instagram 和 Threads 的分享網址。捷徑只讀取執行當下的剪貼簿，不會出現在分享選單。
 
+**v1.0.0 已通過 iOS 實機測試。** 三個平台的受測網址都能在清理後寫回剪貼簿並顯示，開啟後也都指向原本的內容。
+
 ## 安裝與使用
 
 1. 下載 [CleanShare.shortcut](./CleanShare.shortcut)，在 iPhone 的「檔案」App 開啟並加入捷徑。若已有舊版，選擇取代。
