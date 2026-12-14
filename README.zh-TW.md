@@ -6,11 +6,30 @@
 
 **v1.0.0 已通過 iOS 實機測試。** 三個平台的受測網址都能在清理後寫回剪貼簿並顯示，開啟後也都指向原本的內容。
 
-## 安裝與使用
+## 首次安裝
 
-1. 下載 [CleanShare.shortcut](./CleanShare.shortcut)，在 iPhone 的「檔案」App 開啟並加入捷徑。若已有舊版，選擇取代。
-2. 在社群 App 複製一個貼文網址，執行 **CleanShare**。
-3. 成功時，捷徑會將清理後的網址寫回剪貼簿並顯示結果。若無法辨識網址，原剪貼簿內容會保留。
+下載 [CleanShare.shortcut](https://github.com/nbswords/cleanshare-ios/releases/latest/download/CleanShare.shortcut)，在 iPhone 的「檔案」App 開啟並加入捷徑。若已有舊版，選擇取代。
+
+## 如何分享乾淨的連結
+
+複製連結後，打開「捷徑」App，點一下 **CleanShare**。看到清理後的網址，就能直接貼到訊息裡，不必再複製一次。
+
+```mermaid
+flowchart TD
+    A["在 Facebook、Instagram 或 Threads<br/>複製一個連結"] --> B["打開「捷徑」App，點一下 CleanShare"]
+    B --> C["CleanShare 讀取剪貼簿<br/>需要時自動展開短網址"]
+    C --> D{"能清理這個連結嗎？"}
+    D -->|可以| E["CleanShare 移除追蹤參數<br/>將結果寫回剪貼簿並顯示網址"]
+    E --> F["直接把連結貼到訊息裡"]
+    D -->|無法清理| G["保留剪貼簿原本的內容"]
+    G --> H["用 Safari 開啟原始貼文<br/>複製網址後再試一次"]
+    classDef success fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef retry fill:#fef3c7,stroke:#b45309,color:#78350f
+    class F success
+    class H retry
+```
+
+## 支援的連結
 
 | 平台 | 支援的連結範例 | 保留的資訊 |
 | --- | --- | --- |

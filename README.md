@@ -6,11 +6,30 @@ CleanShare is an iOS shortcut that removes tracking parameters from Facebook, In
 
 **v1.0.0 passed on-device iOS testing** with links from all three platforms. CleanShare copied and displayed each cleaned URL, and each link opened the original content.
 
-## Install and use
+## Install once
 
-1. Download [CleanShare.shortcut](./CleanShare.shortcut). Open it in the Files app on your iPhone and tap **Add Shortcut**. If you already have an older version, choose **Replace**.
-2. Copy one post URL from a social app and run **CleanShare**.
-3. CleanShare copies the cleaned URL to your clipboard and displays it. If it can’t recognize the link, your clipboard stays unchanged.
+Download [CleanShare.shortcut](https://github.com/nbswords/cleanshare-ios/releases/latest/download/CleanShare.shortcut). Open it in the Files app on your iPhone and tap **Add Shortcut**. If you already have an older version, choose **Replace**.
+
+## How to share a clean link
+
+Copy a link, tap **CleanShare** in the Shortcuts app, then paste it into your message. Once the cleaned link appears, it’s already on your clipboard.
+
+```mermaid
+flowchart TD
+    A["Copy one link from Facebook, Instagram or Threads"] --> B["Open Shortcuts and tap CleanShare"]
+    B --> C["CleanShare reads the clipboard<br/>and expands short links if needed"]
+    C --> D{"Can it clean the link?"}
+    D -->|Yes| E["CleanShare removes tracking parameters,<br/>copies the result and displays it"]
+    E --> F["Paste the link into your message"]
+    D -->|No| G["The clipboard stays unchanged"]
+    G --> H["Open the original post in Safari,<br/>copy its URL and try again"]
+    classDef success fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef retry fill:#fef3c7,stroke:#b45309,color:#78350f
+    class F success
+    class H retry
+```
+
+## Supported links
 
 | Platform | Supported links | What CleanShare keeps |
 | --- | --- | --- |
