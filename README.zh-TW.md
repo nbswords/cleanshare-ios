@@ -12,11 +12,11 @@
 
 ## 如何分享乾淨的連結
 
-複製連結後，打開「捷徑」App，點一下 **CleanShare**。看到清理後的網址，就能直接貼到訊息裡，不必再複製一次。
+複製連結後，打開「捷徑」App，啟動 **CleanShare**。看到清理後的網址，就能直接貼到訊息裡，不必再複製一次。
 
 ```mermaid
 flowchart TD
-    A["在 Facebook、Instagram 或 Threads<br/>複製一個連結"] --> B["打開「捷徑」App，點一下 CleanShare"]
+    A["在 Facebook、Instagram 或 Threads<br/>複製一個連結"] --> B["打開「捷徑」App，啟動 CleanShare"]
     B --> C["CleanShare 讀取剪貼簿<br/>需要時自動展開短網址"]
     C --> D{"能清理這個連結嗎？"}
     D -->|可以| E["CleanShare 移除追蹤參數<br/>將結果寫回剪貼簿並顯示網址"]
